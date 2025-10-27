@@ -1,4 +1,4 @@
-CREATE TABLE Book (
+CREATE TABLE IF NOT EXISTS  Book (
   id INTEGER NOT NULL AUTO_INCREMENT,
   title VARCHAR(50) NOT NULL,
   isbn VARCHAR(50) NOT NULL,
@@ -6,7 +6,7 @@ CREATE TABLE Book (
   PRIMARY KEY(id)
 );
 
-CREATE TABLE Member (
+CREATE TABLE IF NOT EXISTS  Member (
   id INTEGER NOT NULL AUTO_INCREMENT,
   name VARCHAR(100) NOT NULL,
   address VARCHAR(100) NOT NULL,
@@ -15,15 +15,15 @@ CREATE TABLE Member (
   PRIMARY KEY(id)
 );
 
-CREATE TABLE Author (
+CREATE TABLE IF NOT EXISTS  Author (
   id INTEGER NOT NULL AUTO_INCREMENT,
-  name VARCHAR(50)) NOT NULL,
+  name VARCHAR(50) NOT NULL,
   birth_date DATE NOT NULL,
   nationality VARCHAR(50) NOT NULL,
   PRIMARY KEY(id)
 );
 
-CREATE TABLE Loan (
+CREATE TABLE IF NOT EXISTS  Loan (
   id INTEGER NOT NULL AUTO_INCREMENT,
   Member_id INTEGER NOT NULL,
   Book_id INTEGER NOT NULL,
@@ -31,18 +31,17 @@ CREATE TABLE Loan (
   return_date DATE NULL,
   PRIMARY KEY(id),
   FOREIGN KEY(Book_id)
-    REFERENCES Book(id)
+    REFERENCES Book(id),
   FOREIGN KEY(Member_id)
     REFERENCES Member(id)
 );
 
-CREATE TABLE Author_has_Book (
+CREATE TABLE IF NOT EXISTS  Author_has_Book (
   Author_id INTEGER NOT NULL,
   Book_id INTEGER NOT NULL,
   PRIMARY KEY(Author_id, Book_id),
   FOREIGN KEY(Author_id)
-    REFERENCES Author(id)
+    REFERENCES Author(id),
   FOREIGN KEY(Book_id)
     REFERENCES Book(id)
 );
-
