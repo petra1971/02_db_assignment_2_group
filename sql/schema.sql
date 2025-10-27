@@ -1,0 +1,48 @@
+CREATE TABLE Book (
+  id INTEGER NOT NULL AUTO_INCREMENT,
+  title VARCHAR(50) NOT NULL,
+  isbn VARCHAR(50) NOT NULL,
+  pub_year VARCHAR(4) NOT NULL,
+  PRIMARY KEY(id)
+);
+
+CREATE TABLE Member (
+  id INTEGER NOT NULL AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  address VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  mobile VARCHAR(45) NOT NULL,
+  PRIMARY KEY(id)
+);
+
+CREATE TABLE Author (
+  id INTEGER NOT NULL AUTO_INCREMENT,
+  name VARCHAR(50)) NOT NULL,
+  birth_date DATE NOT NULL,
+  nationality VARCHAR(50) NOT NULL,
+  PRIMARY KEY(id)
+);
+
+CREATE TABLE Loan (
+  id INTEGER NOT NULL AUTO_INCREMENT,
+  Member_id INTEGER NOT NULL,
+  Book_id INTEGER NOT NULL,
+  loan_date DATE NOT NULL,
+  return_date DATE NULL,
+  PRIMARY KEY(id),
+  FOREIGN KEY(Book_id)
+    REFERENCES Book(id)
+  FOREIGN KEY(Member_id)
+    REFERENCES Member(id)
+);
+
+CREATE TABLE Author_has_Book (
+  Author_id INTEGER NOT NULL,
+  Book_id INTEGER NOT NULL,
+  PRIMARY KEY(Author_id, Book_id),
+  FOREIGN KEY(Author_id)
+    REFERENCES Author(id)
+  FOREIGN KEY(Book_id)
+    REFERENCES Book(id)
+);
+
