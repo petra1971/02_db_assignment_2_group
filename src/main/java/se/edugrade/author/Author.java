@@ -6,12 +6,11 @@ import java.util.List;
 public class Author {
     private int id;
     private String name;
-    private Date birth_date;
+    private String birth_date;
     private String nationality;
-    List<Author> authors;
 
     // constructor
-    public Author(int id, String name, Date birth_date, String nationality) {
+    public Author(int id, String name, String birth_date, String nationality) {
         this.id = id;
         this.name = name;
         this.birth_date = birth_date;
@@ -25,7 +24,7 @@ public class Author {
     public String getName() {
         return name;
     }
-    public Date getBirth_date() {
+    public String getBirth_date() {
         return birth_date;
     }
     public String getNationality() {
@@ -39,7 +38,7 @@ public class Author {
     public void setName(String name) {
         this.name = name;
     }
-    public void setBirth_date(Date birth_date) {
+    public void setBirth_date(String birth_date) {
         this.birth_date = birth_date;
     }
     public void setNationality(String nationality) {
