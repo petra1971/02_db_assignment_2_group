@@ -10,7 +10,7 @@ CREATE TABLE Member (
 CREATE TABLE Author (
   id INTEGER AUTO_INCREMENT,
   name VARCHAR(50) NOT NULL,
-  birth_date DATE NOT NULL,
+  birth_date VARCHAR(4) NOT NULL,
   nationality VARCHAR(50) NOT NULL,
   PRIMARY KEY(id)
 );
