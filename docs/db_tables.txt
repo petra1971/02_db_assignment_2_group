@@ -1,0 +1,38 @@
+Author:
+-------
+id (PK)
+name
+birth_date
+nationality
+
+
+AuthorBook:
+-----------
+book_id (PFK)
+author_id (PFK)
+
+
+Book:
+-----
+id (PK)
+title
+isbn
+pub_year
+
+
+Loan:
+-----
+id (PK)
+book_id (FK)
+loan_date
+return_date
+member_id (FK)
+
+
+Member:
+-------
+id (PK)
+name
+address
+email
+mobile
