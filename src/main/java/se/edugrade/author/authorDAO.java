@@ -1,6 +1,5 @@
-package se.edugrade.author;
+package se.library.author;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public interface authorDAO {

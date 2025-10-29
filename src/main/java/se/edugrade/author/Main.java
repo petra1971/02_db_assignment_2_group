@@ -1,4 +1,4 @@
-package se.edugrade.author;
+package se.library.author;
 
 public class  Main {
     public static void main(String[] args) {

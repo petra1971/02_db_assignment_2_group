@@ -1,7 +1,4 @@
-package se.edugrade.author;
-
-import java.sql.Date;
-import java.util.List;
+package se.library.author;
 
 public class Author {
     private int id;

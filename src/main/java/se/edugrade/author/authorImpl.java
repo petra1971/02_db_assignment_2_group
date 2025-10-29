@@ -1,4 +1,4 @@
-package se.edugrade.author;
+package se.library.author;
 
 import java.sql.*;
 import java.util.ArrayList;
