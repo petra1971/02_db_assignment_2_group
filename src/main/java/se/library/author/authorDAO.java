@@ -8,5 +8,5 @@ public interface authorDAO {
     boolean update(Author author, int id);
     boolean delete(int id);
     List<Author> findAll();
-
+    List<Author> findByName(String name);
 }

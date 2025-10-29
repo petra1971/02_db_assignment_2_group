@@ -15,6 +15,6 @@ public class  Main {
 
         implementation.findAll();
 
-        implementation.findByName("JK Rowling");
+        implementation.findByName("Astrid Lindgren");
     }
 }

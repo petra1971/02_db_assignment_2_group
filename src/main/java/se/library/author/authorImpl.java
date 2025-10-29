@@ -169,6 +169,7 @@ public class authorImpl implements authorDAO {
         return authors;
     }
 
+    @Override
     public List<Author> findByName(String name) {
         List<Author> authors = new ArrayList<>();
         String sql = "SELECT id, name, birth_date, nationality FROM Author WHERE name = ? ORDER BY id";
