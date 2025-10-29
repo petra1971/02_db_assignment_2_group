@@ -168,4 +168,46 @@ public class authorImpl implements authorDAO {
 
         return authors;
     }
+
+    public List<Author> findByName(String name) {
+        List<Author> authors = new ArrayList<>();
+        String sql = "SELECT id, name, birth_date, nationality FROM Author WHERE name = ? ORDER BY id";
+
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+             pstmt.setString(1, name);
+             try (ResultSet rs = pstmt.executeQuery()) {
+
+                 while (rs.next()) {
+                     Author author = new Author(
+                             rs.getInt("id"),
+                             rs.getString("name"),
+                             rs.getString("birth_date"),
+                             rs.getString("nationality")
+                     );
+                     authors.add(author);
+                 }
+             }
+
+            System.out.println("══════════════════════════════════════════════════════");
+            System.out.printf("%-25s %-10s %-15s%n", "Författare", "Född år", "Nationalitet");
+            System.out.println("──────────────────────────────────────────────────────");
+
+            for (Author author : authors) {
+                String föddår = author.getBirth_date();
+                System.out.printf("%-25s %-10s %-15s%n",
+                        author.getName(),
+                        föddår,
+                        author.getNationality()
+                );
+            }
+             System.out.println("══════════════════════════════════════════════════════");
+             System.out.printf("Antal författare: %d%n", authors.size());
+            } catch (SQLException e) {
+                    System.err.println("❌ Fel vid findByName: " + e.getMessage());
+            }
+
+        return authors;
+    }
 }

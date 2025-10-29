@@ -14,5 +14,7 @@ public class  Main {
         implementation.delete(3);
 
         implementation.findAll();
+
+        implementation.findByName("JK Rowling");
     }
 }
