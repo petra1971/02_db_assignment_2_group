@@ -1,0 +1,18 @@
+package se.edugrade.author;
+
+public class  Main {
+    public static void main(String[] args) {
+        authorImpl implementation = new authorImpl("jdbc:mysql://localhost:3306/library", "dbuser", "password");
+        Author author = implementation.findById(1);
+
+        author.setNationality("svensk");
+        implementation.update(author, 1);
+
+        Author newAuthor = new Author(0, "JK Rowling", "1965", "brittisk");
+        implementation.create(newAuthor);
+
+        implementation.delete(3);
+
+        implementation.findAll();
+    }
+}
