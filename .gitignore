@@ -931,3 +931,5 @@ $RECYCLE.BIN/
 
 .vscode/
 .lh/
+src/main/java/se/library/BookMenuChoices.java
+src/main/java/se/library/Main.java
