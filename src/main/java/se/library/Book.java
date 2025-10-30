@@ -64,5 +64,16 @@ public class Book {
     public void setPub_year(String pub_year) {
         this.pub_year = pub_year;
     }
+
+    @Override
+    public String toString() {
+        return "Book{" +
+                "id=" + id +
+                ", author_id=" + author_id +
+                ", title='" + title + '\'' +
+                ", isbn='" + isbn + '\'' +
+                ", pub_year='" + pub_year + '\'' +
+                '}';
+    }
 }
 
