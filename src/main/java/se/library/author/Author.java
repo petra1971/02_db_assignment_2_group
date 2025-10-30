@@ -41,10 +41,4 @@ public class Author {
     public void setNationality(String nationality) {
         this.nationality = nationality;
     }
-
-    @Override
-    public String toString() {
-        return String.format("Author[id=%d, name='%s', birth_date=%s, nationality=%s",
-                id, name, birth_date, nationality);
-    }
 }
