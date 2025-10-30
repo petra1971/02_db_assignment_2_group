@@ -9,19 +9,27 @@ public class Main {
     public static void main(String[] args) {
 
         authorImpl implementation = new authorImpl("jdbc:mysql://localhost:3306/library", "dbuser", "password");
-        List<Author> authorList = implementation.findByName("Astrid Lindgren");
-/*
-        author.setNationality("svensk");
-        implementation.update(author, 1);
 
         Author newAuthor = new Author(0, "JK Rowling", "1965", "brittisk");
         implementation.create(newAuthor);
 
-        implementation.delete(3);
+
+        List<Author> authorList = implementation.findByName("Astrid Lindgren");
 
         implementation.findAll();
 
-        implementation.findByName("Astrid Lindgren");
+/*
+        Author author = implementation.findById(19);
+        author.setNationality("svensk");
+
+        implementation.update(author, 19);
+
 */
+
+        implementation.delete(19);
+
+
+       List<Author> find = implementation.findByName("JK Rowling");
+
     }
 }
