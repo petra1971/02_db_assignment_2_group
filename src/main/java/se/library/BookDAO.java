@@ -5,7 +5,7 @@ import java.util.List;
 
 public interface BookDAO {
 
-    void insert(Book book) throws SQLException;
+    Book create(Book book) throws SQLException;
     Book findById(int id) throws SQLException;
     List<Book> findAll() throws SQLException;
     void update(Book book) throws SQLException;
