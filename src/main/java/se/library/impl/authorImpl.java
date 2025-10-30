@@ -72,16 +72,17 @@ public class authorImpl implements authorDAO {
                     System.out.println("Namn: " + rs.getString("name"));
                     System.out.println("Född år: " + rs.getString("birth_date"));
                     System.out.println("Nationalitet: " + rs.getString("nationality"));
+
+                    return new Author(
+                            rs.getInt("id"),
+                            rs.getString("name"),
+                            rs.getString("birth_date"),
+                            rs.getString("nationality")
+                    );
                 } else {
                     System.out.println("Det finns inga författare inlagda");
                 }
 
-                return new Author(
-                        rs.getInt("id"),
-                        rs.getString("name"),
-                        rs.getString("birth_date"),
-                        rs.getString("nationality")
-                );
             }
 
         } catch (SQLException e) {

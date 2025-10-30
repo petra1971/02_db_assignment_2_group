@@ -3,12 +3,14 @@ package se.library;
 import se.library.impl.authorImpl;
 import se.library.model.Author;
 
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
 
         authorImpl implementation = new authorImpl("jdbc:mysql://localhost:3306/library", "dbuser", "password");
-        Author author = implementation.findById(1);
-
+        List<Author> authorList = implementation.findByName("Astrid Lindgren");
+/*
         author.setNationality("svensk");
         implementation.update(author, 1);
 
@@ -20,6 +22,6 @@ public class Main {
         implementation.findAll();
 
         implementation.findByName("Astrid Lindgren");
-
+*/
     }
 }
