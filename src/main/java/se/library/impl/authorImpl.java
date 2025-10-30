@@ -1,4 +1,7 @@
-package se.library.author;
+package se.library.impl;
+
+import se.library.dao.authorDAO;
+import se.library.model.Author;
 
 import java.sql.*;
 import java.util.ArrayList;

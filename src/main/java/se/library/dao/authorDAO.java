@@ -1,4 +1,6 @@
-package se.library.author;
+package se.library.dao;
+
+import se.library.model.Author;
 
 import java.util.List;
 

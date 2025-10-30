@@ -1,4 +1,4 @@
-package se.library.author;
+package se.library.model;
 
 public class Author {
     private int id;

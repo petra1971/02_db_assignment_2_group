@@ -1,7 +1,25 @@
 package se.library;
 
+import se.library.impl.authorImpl;
+import se.library.model.Author;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.print("Hello and welcome to your group assignment in the databas course!");
+
+        authorImpl implementation = new authorImpl("jdbc:mysql://localhost:3306/library", "dbuser", "password");
+        Author author = implementation.findById(1);
+
+        author.setNationality("svensk");
+        implementation.update(author, 1);
+
+        Author newAuthor = new Author(0, "JK Rowling", "1965", "brittisk");
+        implementation.create(newAuthor);
+
+        implementation.delete(3);
+
+        implementation.findAll();
+
+        implementation.findByName("Astrid Lindgren");
+
     }
 }
