@@ -1,0 +1,44 @@
+package se.library.model;
+
+public class Author {
+    private int id;
+    private String name;
+    private String birth_date;
+    private String nationality;
+
+    // constructor
+    public Author(int id, String name, String birth_date, String nationality) {
+        this.id = id;
+        this.name = name;
+        this.birth_date = birth_date;
+        this.nationality = nationality;
+    }
+
+    // getters
+    public int getId() {
+        return id;
+    }
+    public String getName() {
+        return name;
+    }
+    public String getBirth_date() {
+        return birth_date;
+    }
+    public String getNationality() {
+        return nationality;
+    }
+
+    // setters
+    public void setId(int id) {
+        this.id = id;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public void setBirth_date(String birth_date) {
+        this.birth_date = birth_date;
+    }
+    public void setNationality(String nationality) {
+        this.nationality = nationality;
+    }
+}
