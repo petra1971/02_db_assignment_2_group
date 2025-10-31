@@ -1,5 +1,6 @@
 package se.library;
 
+import se.library.menu.AuthorMenuChoices;
 import se.library.menu.InputReader;
 
 import java.util.Random;
@@ -63,8 +64,9 @@ public class LibraryMenu {
             case 6:
                 // kod för att visa aktiva lån
                 break;
-            case 7:
-                // kod för att lägga till författare
+            case 7:   // lägger till en författare
+                AuthorMenuChoices authorChoice = new AuthorMenuChoices();
+                authorChoice.createAuthor();
                 break;
             case 0:  // avslutar programmet
                 appIsRunning = false;
