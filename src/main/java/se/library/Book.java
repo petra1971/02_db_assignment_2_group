@@ -75,5 +75,10 @@ public class Book {
                 ", pub_year='" + pub_year + '\'' +
                 '}';
     }
+//    public String toString() {
+//        return String.format("Product[id=%d, name='%s', price=%.2f, stock=%d]",
+//                id, name, price, stock);
+//
+//
 }
 

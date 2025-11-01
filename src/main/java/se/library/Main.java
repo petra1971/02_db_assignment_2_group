@@ -1,8 +1,9 @@
 package se.library;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
+import com.mysql.cj.jdbc.JdbcConnection;
+
 import java.sql.SQLException;
+import java.util.List;
 
 public class Main {
 
@@ -10,50 +11,41 @@ public class Main {
     private static final String USER = "dbuser";
     private static final String PASSWORD = "password";
 
-    public static void main(String[] args) {
-        System.out.print("Hello and welcome to your group assignment in the databas course!");
+    public static void main(String[] args) throws SQLException {
+        System.out.println("Hello and welcome to your group assignment in the databas course!");
 
-        BookDAO bookDao = new BookDAO(URL, USER, PASSWORD);
+        BookDAO bookDao = new BookDAOImpl(URL, USER, PASSWORD);
+//        BookChoices bookChoices = new BookChoices(bookDao);
 
+        Book book = new Book(1, "Rötter", "184728320983", "1965");
+        Book createdBook = bookDao.create(book);
+        System.out.println("Bok skapades med titel " + book.getTitle());
 
+        Book foundBook = bookDao.findById(1);
+        System.out.println("Bok med titel " + book.getTitle() + " hittades.");
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD)) {
-            System.out.println("✅ Anslutning lyckades!\n");
-
-            createBook();
-
-
-        } catch (SQLException e) {
-            System.out.println("❌ Fel vid infogning av data!");
-            System.out.println("Felmeddelande: " + e.getMessage());
-            e.printStackTrace();
+        List<Book> books = bookDao.findAll();
+        for (Book b : books) {
+            System.out.println("id: " + b.getId() + ", title: " + b.getTitle() + ", isbn: " +
+                    b.getIsbn() + ", publication date: " + b.getPub_year());
         }
 
+        Book updatedBook = new Book(1, 2, "Kullagulla", "184728320983", "1998");
+//        book.setTitle("Kullagulla");
+//        book.setAuthor_id(2);
 
+        boolean updateResult = bookDao.update(book);
 
+        if (updateResult) {
+            System.out.println("Bok med titel \"" + book.getTitle() + "\" uppdaterades");
+        } else
+            System.out.println("Bok kunde inte uppdateras");
+
+        boolean deletedBook = bookDao.delete(17);
+        if (deletedBook)
+            System.out.println("Bok raderades");
+        else
+            System.out.println("Boken hittades inte och kunde därför inte tas bort");
     }
+
 }
