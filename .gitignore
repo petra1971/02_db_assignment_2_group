@@ -938,3 +938,6 @@ $RECYCLE.BIN/
 
 
 
+docker-compose.yml
+sql/helpSql
+src/main/java/se/library/DbConnection.java
