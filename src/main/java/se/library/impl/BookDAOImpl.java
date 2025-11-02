@@ -20,20 +20,12 @@ public class BookDAOImpl implements BookDAO {
         this.password = password;
     }
 
-    DbConnection dbConnection;
-
-//    public BookDAOImpl(DbConnection dbConnection) {
-//        this.url = dbConnection.getURL();
-//        this.user = dbConnection.getUSER();
-//        this.password = dbConnection.getPASSWORD();
-//    }
-
     private Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
     }
 
     @Override
-    public Book create(Book book) throws SQLException {
+    public Book create(Book book) {
         String sql = "INSERT INTO Book (author_id, title, isbn, pub_year) VALUES (?, ?, ?, ?)";
 
         try (Connection conn = getConnection();
@@ -95,7 +87,7 @@ public class BookDAOImpl implements BookDAO {
     }
 
     @Override
-    public List<Book> findAll() throws SQLException {
+    public List<Book> findAll()  {
         List<Book> books = new ArrayList<>();
         String sql = "SELECT id, author_id, title, isbn, pub_year FROM Book";
 
@@ -112,17 +104,17 @@ public class BookDAOImpl implements BookDAO {
                            rs.getString("pub_year")
                    );
                    books.add(book);
-                   return books;
                }
+                return books;
             }
         } catch (SQLException e) {
             System.err.println("❌ Fel vid findAll: " + e.getMessage());
         }
-        return books;
+        return null;
     }
 
     @Override
-    public boolean update(Book book) throws SQLException {
+    public boolean update(Book book) {
         String sql = "UPDATE Book SET author_id = ?, title = ?, isbn = ?, pub_year = ? WHERE id = ?";
 
         try (Connection conn = getConnection();
@@ -145,7 +137,7 @@ public class BookDAOImpl implements BookDAO {
     }
 
     @Override
-    public boolean delete(int id) throws SQLException {
+    public boolean delete(int id) {
         String sql = "DELETE FROM Book WHERE id = ?";
 
         try (Connection conn = getConnection();

@@ -1,11 +1,11 @@
--- DROP DATABASE library; -- Radera library först (foreign key constraint)
+DROP DATABASE library ;-- Radera library först (foreign key constraint)
 SHOW DATABASES;
 
--- DROP TABLE Loan;
--- DESCRIBE TABLE Loan;
--- DROP TABLE Book;
+DROP TABLE Loan;
+DESCRIBE TABLE Loan;
+DROP TABLE Book;
 -- SHOW TABLES;
--- DROP TABLE IF EXISTS Author;
+DROP TABLE IF EXISTS Author;
 -- SHOW TABLES;
 -- DROP TABLE Member;
 -- SHOW TABLES;
@@ -17,7 +17,6 @@ describe table Loan;
 
 INSERT INTO Author (name, birth_date, nationality)
 VALUES ('Astrid Lindgren', '1930', 'Sweden');
-select * from Author;
 
 INSERT INTO Book (author_id, title, isbn, pub_year)
 VALUES ( 1, 'Rötter', '184728320983','1965');
@@ -31,3 +30,10 @@ INSERT INTO Loan (member_id, book_id, loan_date, return_date )
 VALUES ( 1, 1, '2025-10-30', '2025-10-31');
 select * from Loan;
 DELETE FROM Loan WHERE id = 1;
+
+DELETE FROM Author;
+
+DELETE FROM Loan WHERE id = 3;
+DELETE FROM Book WHERE id > 0;
+select * from Book;
+select * from Author;
