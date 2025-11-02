@@ -2,8 +2,12 @@
 # Edit at https://www.toptal.com/developers/gitignore?templates=visualstudio,visualstudiocode,intellij,java,csharp,notepadpp,macos,windows,vim,netbeans,rider,jetbrains+all
 
 # Projectignores
-src/main/java/se/library/BookMenuChoices.java
-src/main/java/se/library/Main.java
+docker-compose.yml
+sql/helpSql
+src/main/java/se/library/DbConnection.java
+sql/schema.sql
+src/main/java/se/library/LibraryMenu.java
+src/main/java/Test.java
 
 ### Csharp ###
 ## Ignore Visual Studio temporary files, build results, and
@@ -935,10 +939,3 @@ $RECYCLE.BIN/
 
 .vscode/
 .lh/
-
-
-
-docker-compose.yml
-sql/helpSql
-src/main/java/se/library/DbConnection.java
-sql/schema.sql
