@@ -1,4 +1,6 @@
-package se.library;
+package se.library.dao;
+
+import se.library.model.Book;
 
 import java.sql.SQLException;
 import java.util.List;

@@ -1,4 +1,8 @@
-package se.library;
+package se.library.impl;
+
+import se.library.model.Book;
+import se.library.dao.BookDAO;
+import se.library.util.DbConnection;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -16,10 +20,12 @@ public class BookDAOImpl implements BookDAO {
         this.password = password;
     }
 
-//    DbConnection dbConnection;
-//
+    DbConnection dbConnection;
+
 //    public BookDAOImpl(DbConnection dbConnection) {
-//        this.url = dbConnection.;
+//        this.url = dbConnection.getURL();
+//        this.user = dbConnection.getUSER();
+//        this.password = dbConnection.getPASSWORD();
 //    }
 
     private Connection getConnection() throws SQLException {
@@ -106,6 +112,7 @@ public class BookDAOImpl implements BookDAO {
                            rs.getString("pub_year")
                    );
                    books.add(book);
+                   return books;
                }
             }
         } catch (SQLException e) {
@@ -136,10 +143,6 @@ public class BookDAOImpl implements BookDAO {
             return false;
         }
     }
-
-//    UPDATE employees
-//    SET salary = salary * 1.05
-//    WHERE department_id = 1;
 
     @Override
     public boolean delete(int id) throws SQLException {

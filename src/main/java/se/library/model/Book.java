@@ -1,6 +1,4 @@
-package se.library;
-
-import java.util.Date;
+package se.library.model;
 
 public class Book {
     private int id;
