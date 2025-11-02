@@ -51,8 +51,9 @@ public class Test {
 //        }
 //        System.out.println();
 
-//        BookMenuChoices bookChoices = new BookMenuChoices();
-//        bookChoices.listBooks();
+        BookMenuChoices bookChoices = new BookMenuChoices();
+        bookChoices.listBooks();
+        bookChoices.listBooksWithAuthor();
     }
 
 }
