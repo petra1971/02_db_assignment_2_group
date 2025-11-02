@@ -37,3 +37,7 @@ DELETE FROM Loan WHERE id = 3;
 DELETE FROM Book WHERE id > 0;
 select * from Book;
 select * from Author;
+
+SELECT Book.title, Author.name as author, Book.isbn, Book.pub_year as published FROM Book LEFT JOIN Author ON Book.author_id = Author.id;
+SELECT Book.title as title, Author.name as author, Book.isbn as isbn, Book.pub_year as published FROM Book LEFT JOIN Author ON Book.author_id = Author.id;
+
