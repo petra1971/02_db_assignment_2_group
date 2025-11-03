@@ -1,7 +1,7 @@
 package se.library.impl;
 
 import se.library.dao.LoanDAO;
-import se.library.model.AvailableBooks;
+import se.library.model.AvaliableBooks;
 import se.library.model.AvaliableMembers;
 import se.library.model.Loan;
 
@@ -188,8 +188,8 @@ public class LoanImpl implements LoanDAO {
     }
 
     @Override
-    public List<AvailableBooks> showAvaliableBooks() {
-        List<AvailableBooks> loanable = new ArrayList<>();
+    public List<AvaliableBooks> showAvaliableBooks() {
+        List<AvaliableBooks> loanable = new ArrayList<>();
         String sql = "SELECT Book.id, Book.title, Author.name FROM Book\n" +
                 "INNER JOIN Author ON Author.id = Book.Author_id\n" +
                 "WHERE Book.id NOT IN (SELECT book_id FROM Loan WHERE Book_id = Book.id AND return_date IS NULL)";
@@ -203,7 +203,7 @@ public class LoanImpl implements LoanDAO {
             System.out.println("\n──────────────────────────────────────────────────────");
 
             while (rs.next()) {
-                AvailableBooks book = new AvailableBooks(
+                AvaliableBooks book = new AvaliableBooks(
                         rs.getInt("id"),
                         rs.getString("title"),
                         rs.getString("name")
@@ -248,8 +248,46 @@ public class LoanImpl implements LoanDAO {
 
     @Override
     public List<Loan> showCurrentLoans() {
-        return null;
-        // TODO: visa aktuella lån
+        List<Loan> currentLoans = new ArrayList<>();
+        String sql = "SELECT Loan.id, Loan.member_id, Loan.book_id, Loan.loan_date, Member.name, Book.Title FROM Loan\n" +
+                "INNER JOIN Book ON Book.id = Loan.book_id\n" +
+                "INNER JOIN Member ON Member.id = Loan.Member_id\n" +
+                "WHERE Loan.return_date IS NULL";
+
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+
+            System.out.println("══════════════════════════════════════════════════════");
+            System.out.printf("%-20s %-20s %-20s%n", "Boktitel", "Kund", "Utlånad den");
+            System.out.println("──────────────────────────────────────────────────────");
+
+            while (rs.next()) {
+                Loan loan = new Loan(
+                        rs.getInt("id"),
+                        rs.getInt("member_id"),
+                        rs.getInt("book_id"),
+                        rs.getDate("loan_date"),
+                        rs.getString("name"),
+                        rs.getString("title")
+                );
+                currentLoans.add(loan);
+
+                System.out.printf("%-20s %-20s %-20s%n",
+                        loan.getBookName(),
+                        loan.getMemberName(),
+                        loan.getLoanDate()
+                );
+            }
+
+            System.out.println("══════════════════════════════════════════════════════");
+            System.out.printf("Antal utlånade böcker: %d%n", currentLoans.size());
+
+        } catch (SQLException e) {
+            System.err.println("❌ Fel vid showCurrentLoans: " + e.getMessage());
+        }
+
+        return currentLoans;
     }
 
     @Override

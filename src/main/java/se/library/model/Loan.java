@@ -18,7 +18,7 @@ public class Loan {
         this.id = id;
         this.MemberId = MemberId;
         this.BookId = BookId;
-        this.LoanDate = new Date();
+        this.LoanDate = LoanDate;
         this.ReturnDate = ReturnDate;
         this.MemberName = MemberName;
         this.BookName = BookName;
@@ -35,6 +35,16 @@ public class Loan {
         this.BookId = BookId;
         this.LoanDate = LoanDate;
         this.ReturnDate =  ReturnDate;
+    }
+
+    public Loan(int id, int MemberId, int BookId, Date LoanDate, String MemberName, String BookName) {
+        this.id = id;
+        this.MemberId = MemberId;
+        this.BookId = BookId;
+        this.LoanDate = LoanDate;
+        this.ReturnDate = null;
+        this.MemberName = MemberName;
+        this.BookName = BookName;
     }
 
     // Getters

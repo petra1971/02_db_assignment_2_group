@@ -1,6 +1,6 @@
 package se.library.dao;
 
-import se.library.model.AvailableBooks;
+import se.library.model.AvaliableBooks;
 import se.library.model.AvaliableMembers;
 import se.library.model.Loan;
 
@@ -13,7 +13,7 @@ public interface LoanDAO {
     boolean delete(int id);
     List<Loan> findAll();
 
-    List<AvailableBooks> showAvaliableBooks();
+    List<AvaliableBooks> showAvaliableBooks();
     boolean returnBook(int book_id);
     List<Loan> showCurrentLoans();
 
