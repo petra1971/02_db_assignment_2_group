@@ -258,9 +258,9 @@ public class LoanImpl implements LoanDAO {
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
 
-            System.out.println("══════════════════════════════════════════════════════");
-            System.out.printf("%-20s %-20s %-20s%n", "Boktitel", "Kund", "Utlånad den");
-            System.out.println("──────────────────────────────────────────────────────");
+            System.out.println("═══════════════════════════════════════════════════════════");
+            System.out.printf("%-5s %-20s %-20s %-20s%n", "ID",  "Boktitel", "Kund", "Utlånad den");
+            System.out.println("───────────────────────────────────────────────────────────");
 
             while (rs.next()) {
                 Loan loan = new Loan(
@@ -273,14 +273,15 @@ public class LoanImpl implements LoanDAO {
                 );
                 currentLoans.add(loan);
 
-                System.out.printf("%-20s %-20s %-20s%n",
+                System.out.printf("%-5s %-20s %-20s %-20s%n",
+                        loan.getId(),
                         loan.getTitle(),
                         loan.getName(),
                         loan.getLoan_date()
                 );
             }
 
-            System.out.println("══════════════════════════════════════════════════════");
+            System.out.println("═══════════════════════════════════════════════════════════");
             System.out.printf("Antal utlånade böcker: %d%n", currentLoans.size());
 
         } catch (SQLException e) {
