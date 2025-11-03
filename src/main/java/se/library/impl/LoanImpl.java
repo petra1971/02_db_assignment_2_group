@@ -227,8 +227,22 @@ public class LoanImpl implements LoanDAO {
     }
 
     @Override
-    public void returnBook(int book_id) {
-        // TODO: återlämna en bok
+    public boolean returnBook(int book_id) {
+        String sql = "UPDATE Loan SET Return_Date = NOW() WHERE id = ?";
+
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+
+            pstmt.setInt(1, book_id);
+
+            int affectedRows = pstmt.executeUpdate();
+            return affectedRows > 0;
+
+        } catch (SQLException e) {
+            System.err.println("❌ Fel vid update: " + e.getMessage());
+            return false;
+        }
     }
 
     @Override

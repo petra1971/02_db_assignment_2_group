@@ -16,6 +16,6 @@ public class Test {
 
       //  loan.create(new Loan(1, 3));
 
-        loan.findAll();
+        loan.returnBook(6);
     }
 }

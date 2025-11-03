@@ -13,6 +13,6 @@ public interface LoanDAO {
     List<Loan> findAll();
 
     List<AvailableBooks> showLoanable();
-    void returnBook(int book_id);
+    boolean returnBook(int book_id);
     List<Loan> showCurrentLoans();
 }
