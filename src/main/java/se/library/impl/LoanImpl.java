@@ -2,6 +2,7 @@ package se.library.impl;
 
 import se.library.dao.LoanDAO;
 import se.library.model.AvailableBooks;
+import se.library.model.AvaliableMembers;
 import se.library.model.Loan;
 
 import java.sql.*;
@@ -187,7 +188,7 @@ public class LoanImpl implements LoanDAO {
     }
 
     @Override
-    public List<AvailableBooks> showLoanable() {
+    public List<AvailableBooks> showAvaliableBooks() {
         List<AvailableBooks> loanable = new ArrayList<>();
         String sql = "SELECT Book.id, Book.title, Author.name FROM Book\n" +
                 "INNER JOIN Author ON Author.id = Book.Author_id\n" +
@@ -250,6 +251,45 @@ public class LoanImpl implements LoanDAO {
         return null;
         // TODO: visa aktuella lån
     }
+
+    @Override
+    public List<AvaliableMembers> showAvaliableMembers() {
+        List<AvaliableMembers> members = new ArrayList<>();
+        String sql = "SELECT id, name, email FROM Member ORDER BY id";
+
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+
+            System.out.println("══════════════════════════════════════════════════════");
+            System.out.printf("%-5s %-25s %-25s%n", "ID", "Namn", "E-post");
+            System.out.println("──────────────────────────────────────────────────────");
+
+            while (rs.next()) {
+                AvaliableMembers member = new AvaliableMembers(
+                        rs.getInt("id"),
+                        rs.getString("name"),
+                        rs.getString("email")
+                );
+                members.add(member);
+
+                System.out.printf("%-5s %-25s %-25s%n",
+                        member.getMember_id(),
+                        member.getMember_name(),
+                        member.getMember_email()
+                );
+            }
+
+            System.out.println("══════════════════════════════════════════════════════");
+            System.out.printf("Antal medlemmar: %d%n", members.size());
+
+        } catch (SQLException e) {
+            System.err.println("❌ Fel vid findAll: " + e.getMessage());
+        }
+
+        return members;
+    }
+
 }
 
 /*    @Override
