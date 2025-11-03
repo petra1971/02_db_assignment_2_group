@@ -32,8 +32,8 @@ public class LoanImpl implements LoanDAO {
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            pstmt.setInt(1, loan.getMemberId());
-            pstmt.setInt(2, loan.getBookId());
+            pstmt.setInt(1, loan.getMember_id());
+            pstmt.setInt(2, loan.getBook_id());
 
             int affectedRows = pstmt.executeUpdate();
 
@@ -103,10 +103,10 @@ public class LoanImpl implements LoanDAO {
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
 
-            pstmt.setInt(1, loan.getMemberId());
-            pstmt.setInt(2, loan.getBookId());
-            pstmt.setDate(3,  new java.sql.Date(loan.getLoanDate().getTime()));
-            pstmt.setDate(4,  new java.sql.Date(loan.getReturnDate().getTime()));
+            pstmt.setInt(1, loan.getMember_id());
+            pstmt.setInt(2, loan.getBook_id());
+            pstmt.setDate(3,  new java.sql.Date(loan.getLoan_date().getTime()));
+            pstmt.setDate(4,  new java.sql.Date(loan.getReturn_date().getTime()));
             pstmt.setInt(5, loan.getId());
 
             int affectedRows = pstmt.executeUpdate();
@@ -165,13 +165,13 @@ public class LoanImpl implements LoanDAO {
 
                 SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm");
 
-                String loanDate = formatter.format(loan.getLoanDate());
-                String returnDate = loan.getReturnDate() != null ? formatter.format(loan.getReturnDate()) : "ej återlämnad";
+                String loanDate = formatter.format(loan.getLoan_date());
+                String returnDate = loan.getReturn_date() != null ? formatter.format(loan.getReturn_date()) : "ej återlämnad";
 
                 System.out.printf("%-5d %-20s %-25s %-25s %-15s%n",
                         loan.getId(),
-                        loan.getMemberName(),
-                        loan.getBookName(),
+                        loan.getName(),
+                        loan.getTitle(),
                         loanDate,
                         returnDate
                 );
@@ -274,9 +274,9 @@ public class LoanImpl implements LoanDAO {
                 currentLoans.add(loan);
 
                 System.out.printf("%-20s %-20s %-20s%n",
-                        loan.getBookName(),
-                        loan.getMemberName(),
-                        loan.getLoanDate()
+                        loan.getTitle(),
+                        loan.getName(),
+                        loan.getLoan_date()
                 );
             }
 

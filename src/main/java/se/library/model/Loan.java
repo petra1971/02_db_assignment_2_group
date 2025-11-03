@@ -4,47 +4,47 @@ import java.util.Date;
 
 public class Loan {
     private int id;
-    private int MemberId;
-    private String MemberName;
-    private int BookId;
-    private String BookName;
-    private Date LoanDate;
-    private Date ReturnDate;
+    private int member_id;
+    private String name;
+    private int book_id;
+    private String title;
+    private Date loan_date;
+    private Date return_date;
 
 
 
     //Constructor
-    public Loan(int id, int MemberId, int BookId, Date LoanDate, Date ReturnDate, String MemberName, String BookName) {
+    public Loan(int id, int member_id, int book_id, Date loan_date, Date return_date, String name, String title) {
         this.id = id;
-        this.MemberId = MemberId;
-        this.BookId = BookId;
-        this.LoanDate = LoanDate;
-        this.ReturnDate = ReturnDate;
-        this.MemberName = MemberName;
-        this.BookName = BookName;
+        this.member_id = member_id;
+        this.book_id = book_id;
+        this.loan_date = loan_date;
+        this.return_date = return_date;
+        this.name = name;
+        this.title = title;
     }
 
-    public Loan(int MemberId, int BookId) {
-        this.MemberId = MemberId;
-        this.BookId = BookId;
+    public Loan(int member_id, int book_id) {
+        this.member_id = member_id;
+        this.book_id = book_id;
     }
 
-    public Loan(int id, int MemberId, int BookId, Date LoanDate, Date ReturnDate) {
+    public Loan(int id, int member_id, int book_id, Date loan_date, Date return_date) {
         this.id = id;
-        this.MemberId = MemberId;
-        this.BookId = BookId;
-        this.LoanDate = LoanDate;
-        this.ReturnDate =  ReturnDate;
+        this.member_id = member_id;
+        this.book_id = book_id;
+        this.loan_date = loan_date;
+        this.return_date =  return_date;
     }
 
-    public Loan(int id, int MemberId, int BookId, Date LoanDate, String MemberName, String BookName) {
+    public Loan(int id, int member_id, int book_id, Date loan_date, String name, String title) {
         this.id = id;
-        this.MemberId = MemberId;
-        this.BookId = BookId;
-        this.LoanDate = LoanDate;
-        this.ReturnDate = null;
-        this.MemberName = MemberName;
-        this.BookName = BookName;
+        this.member_id = member_id;
+        this.book_id = book_id;
+        this.loan_date = loan_date;
+        this.return_date = null;
+        this.name = name;
+        this.title = title;
     }
 
     // Getters
@@ -52,27 +52,27 @@ public class Loan {
         return id;
     }
 
-    public int getMemberId() {
-        return MemberId;
+    public int getMember_id() {
+        return member_id;
     }
 
-    public int getBookId() { return BookId;
+    public int getBook_id() { return book_id;
     }
 
-    public Date getLoanDate() {
-        return LoanDate;
+    public Date getLoan_date() {
+        return loan_date;
     }
 
-    public Date getReturnDate() {
-        return ReturnDate;
+    public Date getReturn_date() {
+        return return_date;
     }
 
-    public String getMemberName() {
-        return MemberName;
+    public String getName() {
+        return name;
     }
 
-    public String getBookName() {
-        return BookName;
+    public String getTitle() {
+        return title;
     }
 
     // Setters
@@ -80,25 +80,25 @@ public class Loan {
         this.id = id;
     }
 
-    public void setMemberId(int MemberId) {
-        this.MemberId = MemberId;
+    public void setMember_id(int member_id) {
+        this.member_id = member_id;
     }
 
-    public void setBookId(int BookId) {this.BookId = BookId;}
+    public void setBook_id(int book_id) {this.book_id = book_id;}
 
-    public void setLoanDate(Date LoanDate) {
-        this.LoanDate = LoanDate;
+    public void setLoan_date(Date loan_date) {
+        this.loan_date = loan_date;
     }
 
-    public void setReturnDate(Date ReturnDate) {
-        this.ReturnDate = ReturnDate;
+    public void setReturn_date(Date return_date) {
+        this.return_date = return_date;
     }
 
-    public void setMemberName(String MemberName) {
-        this.MemberName = MemberName;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public void setBookName(String BookName) {
-        this.BookName = BookName;
+    public void setTitle(String title) {
+        this.title = title;
     }
 }
