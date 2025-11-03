@@ -8,7 +8,7 @@ import java.util.List;
 public interface LoanDAO {
     Loan create(Loan loan);
     Loan findById(int id);
-    boolean update(Loan loan, int id);
+    boolean update(Loan loan);
     boolean delete(int id);
     List<Loan> findAll();
 

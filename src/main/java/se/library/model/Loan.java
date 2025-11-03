@@ -29,6 +29,14 @@ public class Loan {
         this.BookId = BookId;
     }
 
+    public Loan(int id, int MemberId, int BookId, Date LoanDate, Date ReturnDate) {
+        this.id = id;
+        this.MemberId = MemberId;
+        this.BookId = BookId;
+        this.LoanDate = LoanDate;
+        this.ReturnDate =  ReturnDate;
+    }
+
     // Getters
     public int getId() {
         return id;

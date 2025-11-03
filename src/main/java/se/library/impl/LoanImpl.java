@@ -5,6 +5,7 @@ import se.library.model.AvailableBooks;
 import se.library.model.Loan;
 
 import java.sql.*;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,9 +55,9 @@ public class LoanImpl implements LoanDAO {
 
     @Override
     public Loan findById(int id) {
-        String sql = "SELECT Loan.id, Loan.member_id, Loan.book_id, Loan.loan_date, Loan.return_date, Book.name book_name, Member.name member_name FROM Loan " +
-                "INNER JOIN Book ON Book.id = Loan.book_id" +
-                "INNER JOIN Member ON Member.id = Loan.member_id WHERE ID = ?";
+        String sql = "SELECT Loan.id, Loan.member_id, Loan.book_id, Loan.loan_date, Loan.return_date, Book.title, Member.name member_name FROM Loan " +
+                "INNER JOIN Book ON Book.id = Loan.book_id " +
+                "INNER JOIN Member ON Member.id = Loan.member_id WHERE Loan.id = ?";
 
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -66,7 +67,7 @@ public class LoanImpl implements LoanDAO {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     System.out.println("ID: " + rs.getInt("id"));
-                    System.out.println("Bok: " + rs.getString("book_id"));
+                    System.out.println("Bok: " + rs.getString("title"));
                     System.out.println("Loan Date: " + rs.getDate("loan_date"));
                     System.out.println("Return Date: " + rs.getDate("return_date"));
 
@@ -77,7 +78,7 @@ public class LoanImpl implements LoanDAO {
                             rs.getInt("book_id"),
                             rs.getDate("loan_date"),
                             rs.getDate("return_date"),
-                            rs.getString("book_name"),   // bok
+                            rs.getString("title"),   // bok
                             rs.getString("member_name")    // låntagare
                     );
                 } else {
@@ -94,17 +95,18 @@ public class LoanImpl implements LoanDAO {
 
 
     @Override
-    public boolean update(Loan loan, int id) {
-        String sql = "UPDATE Id SET MemberId = ?, BookId = ?, LoanDate = ?, ReturnDate = ? WHERE id = ?";
+    public boolean update(Loan loan) {
+        String sql = "UPDATE Loan SET Member_Id = ?, Book_Id = ?, Loan_Date = ?, Return_Date = ? WHERE id = ?";
 
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            pstmt.setInt(1, loan.getId());
-            pstmt.setInt(2, loan.getMemberId());
-            pstmt.setInt(3, loan.getBookId());
-            pstmt.setDate(4, (Date) loan.getLoanDate());
-            pstmt.setDate(5, (Date) loan.getReturnDate());
+
+            pstmt.setInt(1, loan.getMemberId());
+            pstmt.setInt(2, loan.getBookId());
+            pstmt.setDate(3,  new java.sql.Date(loan.getLoanDate().getTime()));
+            pstmt.setDate(4,  new java.sql.Date(loan.getReturnDate().getTime()));
+            pstmt.setInt(5, loan.getId());
 
             int affectedRows = pstmt.executeUpdate();
             return affectedRows > 0;
@@ -136,17 +138,17 @@ public class LoanImpl implements LoanDAO {
     @Override
     public List<Loan> findAll() {
         List<Loan> loans = new ArrayList<>();
-        String sql = "SELECT Loan.id, Loan.member_id, Loan.book_id, Loan.loan_date, Loan.return_date, Book.name book_name, Member.name member_name FROM Loan " +
-                "INNER JOIN Book ON Book.id = Loan.book_id" +
+        String sql = "SELECT Loan.id, Loan.member_id, Loan.book_id, Loan.loan_date, Loan.return_date, Book.title, Member.name member_name FROM Loan " +
+                "INNER JOIN Book ON Book.id = Loan.book_id " +
                 "INNER JOIN Member ON Member.id = Loan.member_id";
 
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
 
-            System.out.println("══════════════════════════════════════════════════════");
-            System.out.printf("%-5s %-20s %-25s %-25s %-15s%n", "ID", "Låntagare", "Bok", "Utlånad", "Återlämnad");
-            System.out.println("──────────────────────────────────────────────────────");
+            System.out.println("══════════════════════════════════════════════════════════════════════════════════════════════════");
+            System.out.printf("%-5s %-20s %-25s %-25s %-25s%n", "ID", "Låntagare", "Bok", "Utlånad", "Återlämnad");
+            System.out.println("──────────────────────────────────────────────────────────────────────────────────────────────────");
 
             while (rs.next()) {
                 Loan loan = new Loan(
@@ -155,21 +157,26 @@ public class LoanImpl implements LoanDAO {
                         rs.getInt("book_id"),
                         rs.getDate("loan_date"),
                         rs.getDate("return_date"),
-                        rs.getString("book_name"),    // boktitel
+                        rs.getString("title"),    // boktitel
                         rs.getString("member_name")     // låntagare
                 );
                 loans.add(loan);
+
+                SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+
+                String loanDate = formatter.format(loan.getLoanDate());
+                String returnDate = loan.getReturnDate() != null ? formatter.format(loan.getReturnDate()) : "ej återlämnad";
 
                 System.out.printf("%-5d %-20s %-25s %-25s %-15s%n",
                         loan.getId(),
                         loan.getMemberName(),
                         loan.getBookName(),
-                        loan.getLoanDate(),
-                        loan.getReturnDate()
+                        loanDate,
+                        returnDate
                 );
             }
 
-            System.out.println("══════════════════════════════════════════════════════");
+            System.out.println("══════════════════════════════════════════════════════════════════════════════════════════════════");
             System.out.printf("Antal lån: %d%n", loans.size());
 
         } catch (SQLException e) {
