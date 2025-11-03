@@ -6,11 +6,6 @@ birth_date
 nationality
 
 
-AuthorBook:
------------
-book_id (PFK)
-author_id (PFK)
-
 
 Book:
 -----
@@ -18,6 +13,7 @@ id (PK)
 title
 isbn
 pub_year
+author_id (FK)
 
 
 Loan:
