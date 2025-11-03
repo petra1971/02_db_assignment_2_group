@@ -1,4 +1,4 @@
-package se.library.member;
+package se.library.test;
 import se.library.menu.MemberMenuChoices;
 
 import java.util.Scanner;
