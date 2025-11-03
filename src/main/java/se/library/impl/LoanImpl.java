@@ -1,6 +1,7 @@
 package se.library.impl;
 
 import se.library.dao.LoanDAO;
+import se.library.model.AvailableBooks;
 import se.library.model.Loan;
 
 import java.sql.*;
@@ -180,8 +181,43 @@ public class LoanImpl implements LoanDAO {
     }
 
     @Override
-    public List<Loan> showLoanable() {
-        // TODO: ta fram en lista på böcker som finns inne, dvs inte är utlånade
+    public List<AvailableBooks> showLoanable() {
+        List<AvailableBooks> loanable = new ArrayList<>();
+        String sql = "SELECT Book.id, Book.title, Author.name FROM Book\n" +
+                "INNER JOIN Author ON Author.id = Book.Author_id\n" +
+                "WHERE Book.id NOT IN (SELECT book_id FROM Loan WHERE Book_id = Book.id AND return_date IS NULL)";
+
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+
+            System.out.println("══════════════════════════════════════════════════════");
+            System.out.printf("%-5s %-20s %-25s", "Nr", "Titel", "Författare");
+            System.out.println("\n──────────────────────────────────────────────────────");
+
+            while (rs.next()) {
+                AvailableBooks book = new AvailableBooks(
+                        rs.getInt("id"),
+                        rs.getString("title"),
+                        rs.getString("name")
+                );
+                loanable.add(book);
+
+                System.out.printf("%-5s %-20s %-25s\n",
+                        book.getBook_id(),
+                        book.getTitle(),
+                        book.getAuthor()
+                );
+            }
+
+            System.out.println("══════════════════════════════════════════════════════");
+            System.out.printf("Tillgängliga böcker: %d%n", loanable.size());
+
+        } catch (SQLException e) {
+            System.err.println("❌ Fel vid showLoanable: " + e.getMessage());
+        }
+
+        return loanable;
     }
 
     @Override
@@ -191,12 +227,13 @@ public class LoanImpl implements LoanDAO {
 
     @Override
     public List<Loan> showCurrentLoans() {
+        return null;
         // TODO: visa aktuella lån
     }
 }
 
 /*    @Override
-    public Loan findById(int id) {  
+    public Loan findById(int id) {
         List<Loan> loans = new ArrayList<>();
         String sql = "SELECT id, member_id, book_id, loan_date, return_date FROM Loan WHERE id LIKE ? ORDER BY id";
 
