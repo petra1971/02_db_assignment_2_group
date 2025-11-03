@@ -1,4 +1,7 @@
-package se.library.member;
+package se.library.impl;
+
+import se.library.model.Member;
+import se.library.dao.MemberDAO;
 
 import java.sql.*;
 import java.util.ArrayList;

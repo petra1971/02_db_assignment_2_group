@@ -1,4 +1,6 @@
-package se.library.member;
+package se.library.dao;
+
+import se.library.model.Member;
 
 import java.util.List;
 

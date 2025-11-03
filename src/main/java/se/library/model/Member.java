@@ -1,4 +1,4 @@
-package se.library.member;
+package se.library.model;
 import java.lang.String;
 
 
