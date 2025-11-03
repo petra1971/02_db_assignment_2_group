@@ -25,14 +25,13 @@ public class LoanImpl implements LoanDAO {
 
     @Override
     public Loan create(Loan loan) {
-        String sql = "INSERT INTO Loan (book_id, Member_Id, LoanDate) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO Loan (member_id, book_id, Loan_Date) VALUES (?, ?, NOW())";
 
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             pstmt.setInt(1, loan.getMemberId());
             pstmt.setInt(2, loan.getBookId());
-            pstmt.setDate(3, (Date) loan.getLoanDate());
 
             int affectedRows = pstmt.executeUpdate();
 
