@@ -13,10 +13,15 @@ public class LoanMenuChoices {
     LoanImpl adminLoan = new LoanImpl("jdbc:mysql://localhost:3306/library", "dbuser", "password");
 
     public void LoanBook() {
-
-
         // Nu ska vi ta emot ett giltigt bok-id
         List<AvaliableBooks> avaliableBooks = adminLoan.showAvaliableBooks();
+
+        // Om det inte finns några böcker att låna ut
+        if (avaliableBooks.isEmpty()) {
+            System.out.println("För närvarande finns det inga böcker att låna på biblioteket!\n\n");
+            return;
+        }
+
         System.out.println("\nVälj önskat bok-ID: ");
         int book_id = Integer.parseInt(scanner.nextLine());
 
@@ -77,6 +82,13 @@ public class LoanMenuChoices {
 
     public void ReturnBook() {
         List<Loan> currentLoan = adminLoan.showCurrentLoans();
+
+        // Om det inte finns några utlånade böcker
+        if (currentLoan.isEmpty()) {
+            System.out.println("Det finns inga utlånade böcker\n\n");
+            return;
+        }
+
         System.out.println("\nVälj ID: ");
         int loan_id = Integer.parseInt(scanner.nextLine());
 

@@ -2,6 +2,7 @@ package se.library;
 
 import se.library.menu.AuthorMenuChoices;
 import se.library.menu.InputReader;
+import se.library.menu.LoanMenuChoices;
 
 import java.util.Random;
 
@@ -57,13 +58,16 @@ public class LibraryMenu {
                 // kod för att söka efter bok eller titel
                 break;
             case 4:
-                // kod för att låna ut bok
+                LoanMenuChoices loanMenuChoices = new LoanMenuChoices();
+                loanMenuChoices.LoanBook();
                 break;
             case 5:
-                // kod för att återlämna bok
+                LoanMenuChoices loanMenuChoices2 = new LoanMenuChoices();
+                loanMenuChoices2.ReturnBook();
                 break;
             case 6:
-                // kod för att visa aktiva lån
+                LoanMenuChoices loanMenuChoices3 = new LoanMenuChoices();
+                loanMenuChoices3.ShowCurrentLoans();
                 break;
             case 7:   // lägger till en författare
                 AuthorMenuChoices authorChoice = new AuthorMenuChoices();
