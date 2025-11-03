@@ -1,0 +1,92 @@
+package se.library.loan;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
+
+public class Loan {
+
+    private int id;
+    private int MemberId;
+    private int BookId;
+    private Date LoanDate;
+    private Date ReturnDate;
+
+
+
+    //Constructor
+
+    public Loan(int id, int MemberId, int BookId, Date LoanDate, Date ReturnDate) {
+        this.id = id;
+        this.MemberId = MemberId;
+        this.BookId = BookId;
+        this.LoanDate = LoanDate;
+        this.ReturnDate = ReturnDate;
+
+    }
+
+    // Getters
+
+    public int getId() {
+        return id;
+    }
+
+    public int getMemberId() {
+        return MemberId;
+    }
+
+    public int getBookId() { return BookId;
+        }
+
+    public Date getLoanDate() {
+        return LoanDate;
+    }
+
+    public Date getReturnDate() {
+        return ReturnDate;
+    }
+
+
+    // Setters
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setMemberId(int MemberId) {
+        this.MemberId = MemberId;
+    }
+
+    public void setBookId(int BookId) {this.BookId = BookId;}
+
+    public void setLoanDate(Date LoanDate) {
+        this.LoanDate = LoanDate;
+    }
+
+    public void setReturnDate(Date ReturnDate) {
+        this.ReturnDate = ReturnDate;
+    }
+
+
+
+
+    public void loandetails() {
+
+
+        LocalDate returnDate = LocalDate.of(2025, 11, 12);
+        LocalDate loanDate = LocalDate.of(2025, 10, 30);
+        int CounterDays = Math.toIntExact(ChronoUnit.DAYS.between(loanDate, returnDate));
+
+        System.out.println("Book on loan: " + getId());
+        System.out.println("Loan Date: " + getLoanDate());
+        System.out.println("Return Date: " + getReturnDate());
+        System.out.println("Remaining Days: " + CounterDays);
+
+    }
+
+
+
+}
+
+
+
+
