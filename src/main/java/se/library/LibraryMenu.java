@@ -40,6 +40,7 @@ public class LibraryMenu {
         System.out.println("6. Visa aktiva lån");
         System.out.println("7. Lägg till författare");
         System.out.println("8. Ny kund");
+        System.out.println("9. Ta bort en författare");
         System.out.println("0. Avsluta\n");
     }
 
@@ -75,6 +76,10 @@ public class LibraryMenu {
                 break;
             case 8:
                 // kod för att lägga upp en ny kund
+                break;
+            case 9:   // tar bort en författare
+                AuthorMenuChoices authorMenuChoices = new AuthorMenuChoices();
+                authorMenuChoices.deleteAuthor();
                 break;
             case 0:  // avslutar programmet
                 appIsRunning = false;

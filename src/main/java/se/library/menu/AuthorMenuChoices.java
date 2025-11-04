@@ -2,7 +2,9 @@ package se.library.menu;
 
 import se.library.impl.authorImpl;
 import se.library.model.Author;
+import se.library.model.AvaliableBooks;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class AuthorMenuChoices {
@@ -20,5 +22,38 @@ public class AuthorMenuChoices {
         Author newAuthor = new Author(0, name, birth_date, nationality);
 
         implementation.create(newAuthor);
+    }
+
+    // hjälpmetod som stämmer av ifall inmatat id är giltigt, Book
+    private boolean authorExists(List<Author> author, int i) {
+        for (Author anAuthor : author) {
+            if (anAuthor.getId() == i) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void deleteAuthor() {
+        List<Author> authors = implementation.findAll();
+
+        // Om det inte finns några författare
+        if (authors.isEmpty()) {
+            System.out.println("För närvarande finns det inga författare!\n\n");
+            return;
+        }
+
+        System.out.print("\nSkriv in ID på en författare: ");
+
+        int id = Integer.parseInt(scanner.nextLine());
+
+        while (!authorExists(authors, id)) {
+            System.out.println("Ogiltigt val, ange ett id som finns i listan: ");
+            id = Integer.parseInt(scanner.nextLine());
+        }
+
+        if (!implementation.delete(id)) {
+            deleteAuthor();
+        }
     }
 }
