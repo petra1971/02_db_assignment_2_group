@@ -35,6 +35,7 @@ public class AuthorMenuChoices {
     }
 
     public void deleteAuthor() {
+        InputReader inputReader = new InputReader();
         List<Author> authors = implementation.findAll();
 
         // Om det inte finns några författare
@@ -43,20 +44,28 @@ public class AuthorMenuChoices {
             return;
         }
 
-        System.out.print("\nSkriv in ID på en författare (eller 0 för att återgå till huvudmeny): ");
-        int id = Integer.parseInt(scanner.nextLine());
+        int id = inputReader.readInt("\nSkriv in ID på en författare (eller 0 för att återgå till huvudmeny)");
 
         if (id == 0) {
             return;
         }
 
         while (!authorExists(authors, id)) {
-            System.out.println("Ogiltigt val, ange ett id som finns i listan: ");
-            id = Integer.parseInt(scanner.nextLine());
+            System.out.println("Författare saknas!");
+            id = inputReader.readInt("\nSkriv in ID på en författare (eller 0 för att återgå till huvudmenyn)");
+
+            if (id == 0) {
+                return;
+            }
         }
 
-        if (!implementation.delete(id)) {
-            deleteAuthor();
+        boolean success =implementation.delete(id);
+        if (!success) {
+            deleteAuthor();   // Upprepar, dvs kör om metoden från början om borttag misslyckades
         }
+
+        //if (!implementation.delete(id)) {
+        //    deleteAuthor();
+        //}
     }
 }

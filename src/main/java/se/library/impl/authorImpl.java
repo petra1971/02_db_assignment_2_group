@@ -150,7 +150,7 @@ public class authorImpl implements authorDAO {
                 authors.add(author);
             }
 
-            System.out.println("═════════════════════════════════════════════════════════════════");
+            System.out.println("\n═════════════════════════════════════════════════════════════════");
             System.out.printf("%-5s %-25s %-10s %-15s%n", "ID", "Författare", "Född år", "Nationalitet");
             System.out.println("─────────────────────────────────────────────────────────────────");
 
