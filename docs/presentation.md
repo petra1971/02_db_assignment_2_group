@@ -2,27 +2,32 @@
 marp: true
 ---
 
-# group presentation
+# Presentation, grupp 8
 
-Names:
+Namn:
 
-- A
-- B
-- C
-- D
-- E
+- Petra Andreasson
+- Cherry Gallevo
+- Per Nordenbrink
+- Osman Sheikh
 
 ---
 
 # Agenda
 
-- A
-- B
-- C
+- ER-diagram
+- Tekniska val
+- Demo
+- Projektstruktur
+- Kod
+- Reflektion
+- Frågor
 
 ---
 
-Slide 2
+# ER-diagram
+
+![ER-diagram](img/database.png)
 
 ---
 
