@@ -31,7 +31,7 @@ public class LibraryMenu {
 
     // Visa huvudmenyn
     private void displayMainMenu() {
-        System.out.println("=== Bibliotekssystem ===");
+        System.out.println("\n=== Bibliotekssystem ===");
         System.out.println("1. Visa alla böcker");
         System.out.println("2. Lägg till ny bok");
         System.out.println("3. Sök bok efter titel");

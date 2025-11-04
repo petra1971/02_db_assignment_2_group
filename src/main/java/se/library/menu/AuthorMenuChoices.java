@@ -43,9 +43,12 @@ public class AuthorMenuChoices {
             return;
         }
 
-        System.out.print("\nSkriv in ID på en författare: ");
-
+        System.out.print("\nSkriv in ID på en författare (eller 0 för att återgå till huvudmeny): ");
         int id = Integer.parseInt(scanner.nextLine());
+
+        if (id == 0) {
+            return;
+        }
 
         while (!authorExists(authors, id)) {
             System.out.println("Ogiltigt val, ange ett id som finns i listan: ");
