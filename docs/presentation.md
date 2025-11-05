@@ -31,3 +31,9 @@ marp: true
 Slide 3
 
 ---
+
+# Projektstruktur
+
+![ER-diagram](img/structure.jpg)
+
+---
