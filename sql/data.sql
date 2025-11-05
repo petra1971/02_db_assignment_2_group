@@ -1,3 +1,4 @@
+
 -- PERS DATA:
 -- Infoga författare
 INSERT INTO Author (Name, Birth_Date, Nationality)
