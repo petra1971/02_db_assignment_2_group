@@ -24,6 +24,7 @@ public class BookDAOImpl implements BookDAO {
 
     @Override
     public Book create(Book book) {
+
         String sql = "INSERT INTO Book (author_id, title, isbn, pub_year) VALUES (?, ?, ?, ?)";
 
         try (Connection conn = getConnection();
@@ -42,6 +43,8 @@ public class BookDAOImpl implements BookDAO {
                     if (rs.next()) {
                         int generatedId = rs.getInt(1);
                         book.setId(generatedId);
+                        System.out.println("Följande boktitel har lagts till: " + book.getTitle());
+                        System.out.println();
                         return book;
                     }
                 }
@@ -60,7 +63,7 @@ public class BookDAOImpl implements BookDAO {
         String sql = "SELECT id, author_id, title, isbn, pub_year FROM Book WHERE id = ?";
 
         try (Connection conn = getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, id);
 
@@ -84,13 +87,81 @@ public class BookDAOImpl implements BookDAO {
         }
     }
 
+    public void findByTitle(String title) {
+
+        List<Book> books = new ArrayList<>();
+
+        String sql = "SELECT Book.id as id, Book.title as title, Author.name as author_name, Book.isbn as isbn, " +
+                "Book.pub_year as published FROM Book LEFT JOIN Author ON Book.author_id = Author.id WHERE title LIKE ?";
+
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, title);
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    System.out.printf("%-6s %-13s %-30s %-20s %10s%n", "ID", "Titel", "Författare", "ISBN", "Publiceringsår");
+                    System.out.println("═".repeat(87));
+
+                    int bookCounter = 0;
+
+                    while (rs.next()) {
+                        int id = rs.getInt("id");
+                        String bookTitle = rs.getString("title");
+                        String author = rs.getString("author_name");
+                        String isbn = rs.getString("isbn");
+                        String published = rs.getString("published");
+
+                        System.out.printf("%-6s %-20s %-30s %-14s %10s%n",
+                                id, bookTitle, author, isbn, published);
+
+                        bookCounter++;
+                    }
+                    System.out.println("═".repeat(87));
+                    System.out.println("Antal böcker i systemet: " + bookCounter + "\n");
+
+                } else {
+                    System.out.println("Det finns ingen bok med titeln \"" + title + "\"");
+                    System.out.print("");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Fel vid sökning efter bok på titel : " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+//    private void printBooks(List<Book> books, String title) {
+//        System.out.printf("%-6s %-13s %-30s %-20s %10s%n", "ID", "Titel", "Författare", "ISBN", "Publiceringsår");
+//        System.out.println("═".repeat(87));
+//
+//        if (!books.isEmpty()) {
+//            for (Book book : books) {
+//                System.out.printf("%-6s %-20s %-30s %-14s %10s%n",
+//                        book.getId(),
+//                        book.getAuthorId(),
+//                        book.getTitle(),
+//                        book.getIsbn(),
+//                        book.getPublishedYear());
+//            }
+//
+//            System.out.println("═".repeat(87));
+//            System.out.println("Antal böcker i systemet: " + books.size() + "\n");
+//        } else
+//            System.out.println("Det finns ingen bok med titeln \"" + title +"\"");
+//}
+
     @Override
     public List<Book> findAll()  {
+
         List<Book> books = new ArrayList<>();
+
         String sql = "SELECT id, Author_id, title, isbn, pub_year FROM Book";
 
         try (Connection conn = getConnection();
-        PreparedStatement pstmt = conn.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+        PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
            ResultSet rs = pstmt.executeQuery(); {
 
                while (rs.next()) {
@@ -107,33 +178,47 @@ public class BookDAOImpl implements BookDAO {
             }
         } catch (SQLException e) {
             System.err.println("❌ Fel vid findAll: " + e.getMessage());
+            e.printStackTrace();
         }
         return null;
     }
 
     public void findAllWithAuthor() {
-        String sql = "SELECT Book.title as title, Author.name as author, Book.isbn as isbn, " +
+
+        String sql = "SELECT Book.id as id, Book.title as title, Author.name as author, Book.isbn as isbn, " +
                 "Book.pub_year as published FROM Book LEFT JOIN Author ON Book.author_id = Author.id";
 
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
                 ResultSet rs = pstmt.executeQuery();
 
+                int bookCounter = 0;
+
+                if (rs.next()) {
+                    System.out.printf("%-6s %-20s %-30s %-20s %10s%n", "ID", "Titel", "Författare", "ISBN", "Publiceringsår");
+                    System.out.println("═".repeat(87));
+
                     while (rs.next()) {
+                        int id = rs.getInt("id");
                         String title = rs.getString("title");
                         String author = rs.getString("author");
                         String isbn = rs.getString("isbn");
                         String published = rs.getString("published");
 
-                        System.out.printf("%-5s %-25s %15s %-20s%n",
-                                title, author, isbn, published);
+                        System.out.printf("%-6s %-20s %-30s %-14s %10s%n",
+                                id, title, author, isbn, published);
+                        bookCounter++;
                     }
+                }
+
+                System.out.println("═".repeat(87));
+                System.out.println("Antal böcker i systemet: " + bookCounter + "\n");
 
             } catch(SQLException e){
                 System.err.println("❌ Fel vid findAllWithAuthor: " + e.getMessage());
+                e.printStackTrace();
             }
         }
-
 
     @Override
     public boolean update(Book book) {
@@ -154,6 +239,8 @@ public class BookDAOImpl implements BookDAO {
 
         } catch (SQLException e) {
             System.err.println("❌ Fel vid update: " + e.getMessage());
+            e.printStackTrace();
+
             return false;
         }
     }
@@ -172,6 +259,8 @@ public class BookDAOImpl implements BookDAO {
 
         } catch (SQLException e) {
             System.err.println("❌ Fel vid delete: " + e.getMessage());
+            e.printStackTrace();
+
             return false;
         }
 
