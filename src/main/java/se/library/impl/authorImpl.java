@@ -126,7 +126,7 @@ public class authorImpl implements authorDAO {
             return affectedRows > 0;
 
         } catch (SQLException e) {
-            System.err.println("❌ Fel vid delete: " + e.getMessage());
+            System.err.println("❌ Du kan inte ta bort denna författare, troligtvis för att den är knuten till en bok");
             return false;
         }
     }
@@ -150,20 +150,21 @@ public class authorImpl implements authorDAO {
                 authors.add(author);
             }
 
-            System.out.println("══════════════════════════════════════════════════════");
-            System.out.printf("%-25s %-10s %-15s%n", "Författare", "Född år", "Nationalitet");
-            System.out.println("──────────────────────────────────────────────────────");
+            System.out.println("\n═════════════════════════════════════════════════════════════════");
+            System.out.printf("%-5s %-25s %-10s %-15s%n", "ID", "Författare", "Född år", "Nationalitet");
+            System.out.println("─────────────────────────────────────────────────────────────────");
 
             for (Author author : authors) {
                 String föddår = author.getBirth_date();
-                System.out.printf("%-25s %-10s %-15s%n",
+                System.out.printf("%-5s %-25s %-10s %-15s%n",
+                        author.getId(),
                         author.getName(),
                         föddår,
                         author.getNationality()
                 );
             }
 
-            System.out.println("══════════════════════════════════════════════════════");
+            System.out.println("═════════════════════════════════════════════════════════════════");
             System.out.printf("Antal författare: %d%n", authors.size());
 
         } catch (SQLException e) {

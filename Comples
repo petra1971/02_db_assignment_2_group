@@ -1,0 +1,24 @@
+INSERT INTO Loan (id, Member_id, Book_id, loan_date, return_date)
+
+VALUES (1,123,12,20251021,20251030),
+       (2,234,34,20250918,20250927),
+       (3,345,56,20251028,20251105),
+       (4, 456,47,20251012,20251231);
+kanske fel med tanke på att snabblösningen jag kom på  inte är avancerad
+exempel:
+hur många böcker?
+SELECT COUNT(id) FROM Loan
+WHERE return_date>20251022;
+       resultat: CountID är 3st
+
+annat datum:
+SELECT COUNT(id) FROM Loan
+WHERE return_date>20251101;
+       resultat: CountID är 2st
+
+Vilka böcker?
+SELECT * FROM Loan
+WHERE return_date > 20251030
+       resultar: bokid 3 och 4 som är utlånad
+
+

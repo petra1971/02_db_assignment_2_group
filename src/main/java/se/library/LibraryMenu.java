@@ -3,6 +3,8 @@ package se.library;
 import se.library.menu.AuthorMenuChoices;
 import se.library.menu.BookMenuChoices;
 import se.library.menu.InputReader;
+import se.library.menu.LoanMenuChoices;
+import se.library.menu.MemberMenuChoices;
 
 import java.util.Random;
 
@@ -31,7 +33,7 @@ public class LibraryMenu {
 
     // Visa huvudmenyn
     private void displayMainMenu() {
-        System.out.println("=== Bibliotekssystem ===");
+        System.out.println("\n=== Bibliotekssystem ===");
         System.out.println("1. Visa alla böcker");
         System.out.println("2. Lägg till ny bok");
         System.out.println("3. Sök bok efter titel");
@@ -40,6 +42,7 @@ public class LibraryMenu {
         System.out.println("6. Visa aktiva lån");
         System.out.println("7. Lägg till författare");
         System.out.println("8. Ny kund");
+        System.out.println("9. Ta bort en författare");
         System.out.println("0. Avsluta\n");
     }
 
@@ -64,20 +67,28 @@ public class LibraryMenu {
                 bookChoices.findBookByTitle();
                 break;
             case 4:
-                // kod för att låna ut bok
+                LoanMenuChoices loanMenuChoices = new LoanMenuChoices();
+                loanMenuChoices.LoanBook();
                 break;
             case 5:
-                // kod för att återlämna bok
+                LoanMenuChoices loanMenuChoices2 = new LoanMenuChoices();
+                loanMenuChoices2.ReturnBook();
                 break;
             case 6:
-                // kod för att visa aktiva lån
+                LoanMenuChoices loanMenuChoices3 = new LoanMenuChoices();
+                loanMenuChoices3.ShowCurrentLoans();
                 break;
             case 7:   // lägger till en författare
                 AuthorMenuChoices authorChoice = new AuthorMenuChoices();
                 authorChoice.createAuthor();
                 break;
             case 8:
-                // kod för att lägga upp en ny kund
+                MemberMenuChoices memberMenu = new MemberMenuChoices();
+                memberMenu.runMemberMenu();
+                break;
+            case 9:   // tar bort en författare
+                AuthorMenuChoices authorMenuChoices = new AuthorMenuChoices();
+                authorMenuChoices.deleteAuthor();
                 break;
             case 0:  // avslutar programmet
                 appIsRunning = false;
