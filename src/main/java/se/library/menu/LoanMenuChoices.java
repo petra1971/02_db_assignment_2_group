@@ -13,6 +13,8 @@ public class LoanMenuChoices {
     LoanImpl adminLoan = new LoanImpl("jdbc:mysql://localhost:3306/library", "dbuser", "password");
 
     public void LoanBook() {
+        InputReader inputReader = new InputReader();
+
         // Nu ska vi ta emot ett giltigt bok-id
         List<AvaliableBooks> avaliableBooks = adminLoan.showAvaliableBooks();
 
@@ -22,22 +24,19 @@ public class LoanMenuChoices {
             return;
         }
 
-        System.out.println("\nVälj önskat bok-ID: ");
-        int book_id = Integer.parseInt(scanner.nextLine());
+        int book_id = inputReader.readInt("\nVälj önskat bok-ID");
 
         while (!bookExists(avaliableBooks, book_id)) {
-            System.out.println("Ogiltigt val, ange ett id som finns i listan: ");
-            book_id = Integer.parseInt(scanner.nextLine());
+            book_id = inputReader.readInt("\nOgiltigt val, ange ett id som finns i listan");
         }
 
         // Vi ska ta emot ett giltigt kund-id
         List<AvaliableMembers> avaliableMembers = adminLoan.showAvaliableMembers();
-        System.out.println("\nVälj önskat kund-ID: ");
-        int member_id = Integer.parseInt(scanner.nextLine());
+        int member_id = inputReader.readInt("\nVälj önskat kund-ID");
+
 
         while (!memberExists(avaliableMembers, member_id)) {
-            System.out.println("Ogiltigt val, ange ett id som finns i listan: ");
-            member_id = Integer.parseInt(scanner.nextLine());
+            member_id = inputReader.readInt("\nOgiltigt val, ange ett id som finns i listan");
         }
 
         // här registreras lånet
