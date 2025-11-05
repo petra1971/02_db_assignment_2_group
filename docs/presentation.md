@@ -32,8 +32,33 @@ Slide 3
 
 ---
 
+Slide 4
+
+---
+
+Slide 5
+
+---
+
+Slide 6
+
+---
+
 # Projektstruktur
 
 ![ER-diagram](img/structure.jpg)
+
+---
+
+Slide 8
+
+---
+
+Slide 9
+
+---
+
+# Tack!
+**Frågor?**
 
 ---
