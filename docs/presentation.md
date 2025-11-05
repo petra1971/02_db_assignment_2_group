@@ -2,14 +2,11 @@
 marp: true
 ---
 
-# Presentation, grupp 8
+# Bibliotekssystem
 
-Namn:
-
-- Petra Andreasson
-- Cherry Gallevo
-- Per Nordenbrink
-- Osman Sheikh
+**Grupp 1: ** Petra Andreasson, Cherry Gallevo, Per Nordenbrink och Osman Sheikh  
+**Datum: ** 2025-11-05  
+**Teknik: ** JDBC + MySQL
 
 ---
 
