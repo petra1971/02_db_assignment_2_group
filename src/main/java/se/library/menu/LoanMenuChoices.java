@@ -11,9 +11,10 @@ import java.util.Scanner;
 public class LoanMenuChoices {
     Scanner scanner = new Scanner(System.in);
     LoanImpl adminLoan = new LoanImpl("jdbc:mysql://localhost:3306/library", "dbuser", "password");
+    InputReader inputReader = new InputReader();
 
     public void LoanBook() {
-        InputReader inputReader = new InputReader();
+
 
         // Nu ska vi ta emot ett giltigt bok-id
         List<AvaliableBooks> avaliableBooks = adminLoan.showAvaliableBooks();
@@ -88,13 +89,19 @@ public class LoanMenuChoices {
             return;
         }
 
+        /*
         System.out.println("\nVälj ID: ");
         int loan_id = Integer.parseInt(scanner.nextLine());
 
+         */
+        int loan_id = inputReader.readInt("\nVälj ett ID");
+
         // Man får ange ett giltigt ID i listan
         while (!loanExists(currentLoan, loan_id)) {
-            System.out.println("Ogiltigt val, ange ett id som finns i listan: ");
-            loan_id = Integer.parseInt(scanner.nextLine());
+            /* System.out.println("Ogiltigt val, ange ett id som finns i listan: ");
+            loan_id = Integer.parseInt(scanner.nextLine());  */
+
+            loan_id = inputReader.readInt("\nOgiltigt val, ange ett id som finns i listan");
         }
 
         // Boken återlämnas
