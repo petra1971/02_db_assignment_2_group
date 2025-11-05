@@ -28,7 +28,8 @@ public class BookDAOImpl implements BookDAO {
         String sql = "INSERT INTO Book (author_id, title, isbn, pub_year) VALUES (?, ?, ?, ?)";
 
         try (Connection conn = getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+             PreparedStatement pstmt = conn.prepareStatement(sql,
+                     PreparedStatement.RETURN_GENERATED_KEYS)) {
 
             pstmt.setInt(1, book.getAuthorId());
             pstmt.setString(2, book.getTitle());
@@ -43,23 +44,19 @@ public class BookDAOImpl implements BookDAO {
                     if (rs.next()) {
                         int generatedId = rs.getInt(1);
                         book.setId(generatedId);
-                        System.out.println("Följande boktitel har lagts till: " + book.getTitle());
-                        System.out.println();
                         return book;
                     }
                 }
             }
 
         } catch (SQLException e) {
-            System.out.println("❌ Fel vid create!");
-            System.out.println("Felmeddelande: " + e.getMessage());
-            e.printStackTrace();
+            System.out.println("❌ Fel vid createBook: " + e.getMessage());
         }
         return null;
     }
 
     @Override
-    public Book findById(int id) throws SQLException {
+    public Book findById(int id) {
         String sql = "SELECT id, author_id, title, isbn, pub_year FROM Book WHERE id = ?";
 
         try (Connection conn = getConnection();
@@ -75,21 +72,17 @@ public class BookDAOImpl implements BookDAO {
                             rs.getString("title"),
                             rs.getString("isbn"),
                             rs.getString("pub_year")
-
                     );
                 }
-            } catch (SQLException e) {
-                System.out.println("❌ Fel vid get by Id!");
-                System.out.println("Felmeddelande: " + e.getMessage());
             }
-            return null;
+        } catch (SQLException e) {
+            System.out.println("❌ Fel vid findById: " + e.getMessage());
         }
+            return null;
     }
 
     public void findByTitle(String title) {
-
         List<Book> books = new ArrayList<>();
-
         String sql = "SELECT Book.id as id, Book.title as title, Author.name as author_name, Book.isbn as isbn, " +
                 "Book.pub_year as published FROM Book LEFT JOIN Author ON Book.author_id = Author.id WHERE title LIKE ?";
 
@@ -118,50 +111,26 @@ public class BookDAOImpl implements BookDAO {
                         bookCounter++;
                     }
                     System.out.println("═".repeat(87));
-                    System.out.println("Antal böcker i systemet: " + bookCounter + "\n");
+                    System.out.println("✅ Antal böcker hittade: " + bookCounter + "\n");
 
                 } else {
-                    System.out.println("Det finns ingen bok med titeln \"" + title + "\"");
+                    System.out.println("❌ Det finns ingen bok med titeln \"" + title + "\"");
                     System.out.print("");
                 }
             }
         } catch (SQLException e) {
             System.err.println("❌ Fel vid sökning efter bok på titel : " + e.getMessage());
-            e.printStackTrace();
         }
     }
 
-//    private void printBooks(List<Book> books, String title) {
-//        System.out.printf("%-6s %-13s %-30s %-20s %10s%n", "ID", "Titel", "Författare", "ISBN", "Publiceringsår");
-//        System.out.println("═".repeat(87));
-//
-//        if (!books.isEmpty()) {
-//            for (Book book : books) {
-//                System.out.printf("%-6s %-20s %-30s %-14s %10s%n",
-//                        book.getId(),
-//                        book.getAuthorId(),
-//                        book.getTitle(),
-//                        book.getIsbn(),
-//                        book.getPublishedYear());
-//            }
-//
-//            System.out.println("═".repeat(87));
-//            System.out.println("Antal böcker i systemet: " + books.size() + "\n");
-//        } else
-//            System.out.println("Det finns ingen bok med titeln \"" + title +"\"");
-//}
-
     @Override
     public List<Book> findAll()  {
-
         List<Book> books = new ArrayList<>();
-
-        String sql = "SELECT id, Author_id, title, isbn, pub_year FROM Book";
+        String sql = "SELECT id, Author_id, title, isbn, pub_year FROM Book ORDER BY id";
 
         try (Connection conn = getConnection();
-        PreparedStatement pstmt = conn.prepareStatement(sql)) {
-
-           ResultSet rs = pstmt.executeQuery(); {
+        PreparedStatement pstmt = conn.prepareStatement(sql);
+           ResultSet rs = pstmt.executeQuery()) {
 
                while (rs.next()) {
                    Book book = new Book(
@@ -173,17 +142,14 @@ public class BookDAOImpl implements BookDAO {
                    );
                    books.add(book);
                }
-                return books;
-            }
         } catch (SQLException e) {
             System.err.println("❌ Fel vid findAll: " + e.getMessage());
-            e.printStackTrace();
         }
-        return null;
+        return books;
     }
 
+    @Override
     public void findAllWithAuthor() {
-
         String sql = "SELECT Book.id as id, Book.title as title, Author.name as author, Book.isbn as isbn, " +
                 "Book.pub_year as published FROM Book LEFT JOIN Author ON Book.author_id = Author.id";
 
@@ -194,6 +160,7 @@ public class BookDAOImpl implements BookDAO {
                 int bookCounter = 0;
 
                 if (rs.next()) {
+                    System.out.println("✅ Hittade böcker");
                     System.out.printf("%-6s %-20s %-30s %-20s %10s%n", "ID", "Titel", "Författare", "ISBN", "Publiceringsår");
                     System.out.println("═".repeat(87));
 
@@ -208,16 +175,15 @@ public class BookDAOImpl implements BookDAO {
                                 id, title, author, isbn, published);
                         bookCounter++;
                     }
-                }
-
-                System.out.println("═".repeat(87));
-                System.out.println("Antal böcker i systemet: " + bookCounter + "\n");
-
-            } catch(SQLException e){
+                    System.out.println("═".repeat(87));
+                    System.out.println("Antal böcker i systemet: " + bookCounter + "\n");
+                } else
+                    System.out.println("❌ Hittade inga böcker");
+            } catch(SQLException e) {
                 System.err.println("❌ Fel vid findAllWithAuthor: " + e.getMessage());
-                e.printStackTrace();
             }
         }
+
 
     @Override
     public boolean update(Book book) {
@@ -233,13 +199,10 @@ public class BookDAOImpl implements BookDAO {
             pstmt.setInt(5, book.getId());
 
             int affectedRows = pstmt.executeUpdate();
-
             return affectedRows > 0;
 
         } catch (SQLException e) {
             System.err.println("❌ Fel vid update: " + e.getMessage());
-            e.printStackTrace();
-
             return false;
         }
     }
@@ -258,11 +221,8 @@ public class BookDAOImpl implements BookDAO {
 
         } catch (SQLException e) {
             System.err.println("❌ Fel vid delete: " + e.getMessage());
-            e.printStackTrace();
-
             return false;
         }
-
     }
 }
 

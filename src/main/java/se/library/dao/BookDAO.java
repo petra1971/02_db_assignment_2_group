@@ -7,11 +7,11 @@ import java.util.List;
 
 public interface BookDAO {
 
-    Book create(Book book) throws SQLException;
-    Book findById(int id) throws SQLException;
+    Book create(Book book);
+    Book findById(int id);
     void findByTitle(String title);
-    List<Book> findAll() throws SQLException;
-    void findAllWithAuthor() throws SQLException;
-    boolean update(Book book) throws SQLException;
-    boolean delete(int id) throws SQLException;
+    List<Book> findAll();
+    void findAllWithAuthor();
+    boolean update(Book book);
+    boolean delete(int id);
 }
