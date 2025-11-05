@@ -95,6 +95,7 @@ public class BookMenuChoices {
     //Sök bok efter titel
     public void findBookByTitle() {
         String title = inputReader.readString("Ange titel på boken du vill söka efter");
+        System.out.println();
         bookImpl.findByTitle(title);
     }
 
