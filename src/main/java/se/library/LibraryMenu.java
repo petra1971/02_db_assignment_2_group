@@ -1,6 +1,7 @@
 package se.library;
 
 import se.library.menu.AuthorMenuChoices;
+import se.library.menu.BookMenuChoices;
 import se.library.menu.InputReader;
 
 import java.util.Random;
@@ -46,15 +47,21 @@ public class LibraryMenu {
     private void handleChoice(int choice) {
         System.out.println();  // Tom rad för bättre läsbarhet
 
+        //Instansiera här för att använda flera gånger
+        BookMenuChoices bookChoices = new BookMenuChoices();
+
         switch (choice) {
             case 1:
                 // kod för att visa alla böcker
+                bookChoices.listBooksWithAuthor();
                 break;
             case 2:
                 // kod för att lägga till ny bok
+                bookChoices.addBook();
                 break;
             case 3:
                 // kod för att söka efter bok eller titel
+                bookChoices.findBookByTitle();
                 break;
             case 4:
                 // kod för att låna ut bok
