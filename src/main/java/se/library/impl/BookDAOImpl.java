@@ -81,7 +81,6 @@ public class BookDAOImpl implements BookDAO {
             } catch (SQLException e) {
                 System.out.println("❌ Fel vid get by Id!");
                 System.out.println("Felmeddelande: " + e.getMessage());
-                e.printStackTrace();
             }
             return null;
         }

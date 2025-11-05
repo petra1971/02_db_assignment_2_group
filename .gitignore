@@ -7,7 +7,6 @@ sql/helpSql
 sql/schema.sql
 src/main/java/se/library/LibraryMenu.java
 src/main/java/Test.java
-src/main/java/se/library/util/DbConnection.java
 
 ### Csharp ###
 ## Ignore Visual Studio temporary files, build results, and

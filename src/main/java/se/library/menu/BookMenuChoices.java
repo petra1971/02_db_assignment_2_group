@@ -108,9 +108,19 @@ public class BookMenuChoices {
         bookImpl.findByTitle(title);
     }
 
+    public void findBookById (int id)  {
+        id = inputReader.readInt("Ange id på boken du vill söka efter:")
+        try {
+            bookImpl.findById(id);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
     //Hjälpmetod för att printa en lista med böcker
     private void printBooks(List<Book> books) {
-        System.out.printf("%-6s %-13s %-30s %-20s %10s%n", "ID", "FörfattarID", "Titel", "ISBN", "Publiceringsår");
+        System.out.printf("%-6s %-13s %-30s %-20s %10s%n", "ID", "FörfattarID", "Titel", "ISBN", "Publ.år");
         System.out.println("═".repeat(87));
         bookCount = 0 ;
         for (Book book : books) {
