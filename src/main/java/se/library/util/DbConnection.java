@@ -5,16 +5,31 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DbConnection {
+    private static final String URL = "jdbc:mysql://localhost:3306/library";
+    private static final String USER = "dbuser";
+    private static final String PASSWORD = "password";
 
-    private  final String URL = "jdbc:mysql://localhost:3306/library?serverTimezone=UTC";
-    private final String USER = "dbuser";
-    private final String PASSWORD = "password";
+    private static Connection connection;
 
-    public DbConnection() {
+    public DbConnection() {}
+
+    public static Connection getConnection() {
+        if (connection == null) {
+            try {
+                connection = DriverManager.getConnection(URL, USER, PASSWORD);
+            } catch (SQLException e) {
+                System.out.println("Fel vid anslutning: " + e.getMessage());
+            }
+        }
+        return connection;
     }
 
-    public Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+    public static void closeConnection() {
+        try {
+            if (connection != null) connection.close();
+        } catch (SQLException e) {
+            System.out.println("Fel vid stängning: " + e.getMessage());
+        }
     }
 
     public String getURL() {

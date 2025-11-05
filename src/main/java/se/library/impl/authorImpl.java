@@ -181,19 +181,19 @@ public class authorImpl implements authorDAO {
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            pstmt.setString(1, name);
-            try (ResultSet rs = pstmt.executeQuery()) {
+             pstmt.setString(1, name);
+             try (ResultSet rs = pstmt.executeQuery()) {
 
-                while (rs.next()) {
-                    Author author = new Author(
-                            rs.getInt("id"),
-                            rs.getString("name"),
-                            rs.getString("birth_date"),
-                            rs.getString("nationality")
-                    );
-                    authors.add(author);
-                }
-            }
+                 while (rs.next()) {
+                     Author author = new Author(
+                             rs.getInt("id"),
+                             rs.getString("name"),
+                             rs.getString("birth_date"),
+                             rs.getString("nationality")
+                     );
+                     authors.add(author);
+                 }
+             }
 
             System.out.println("══════════════════════════════════════════════════════");
             System.out.printf("%-25s %-10s %-15s%n", "Författare", "Född år", "Nationalitet");
@@ -207,11 +207,11 @@ public class authorImpl implements authorDAO {
                         author.getNationality()
                 );
             }
-            System.out.println("══════════════════════════════════════════════════════");
-            System.out.printf("Antal författare: %d%n", authors.size());
-        } catch (SQLException e) {
-            System.err.println("❌ Fel vid findByName: " + e.getMessage());
-        }
+             System.out.println("══════════════════════════════════════════════════════");
+             System.out.printf("Antal författare: %d%n", authors.size());
+            } catch (SQLException e) {
+                    System.err.println("❌ Fel vid findByName: " + e.getMessage());
+            }
 
         return authors;
     }

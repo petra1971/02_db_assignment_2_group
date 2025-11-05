@@ -2,27 +2,29 @@
 marp: true
 ---
 
-# group presentation
+# Bibliotekssystem
 
-Names:
-
-- A
-- B
-- C
-- D
-- E
+**Grupp 1: ** Petra Andreasson, Cherry Gallevo, Per Nordenbrink och Osman Sheikh  
+**Datum: ** 2025-11-05  
+**Teknik: ** JDBC + MySQL
 
 ---
 
 # Agenda
 
-- A
-- B
-- C
+- ER-diagram
+- Tekniska val
+- Demo
+- Projektstruktur
+- Kod
+- Reflektion
+- Frågor
 
 ---
 
-Slide 2
+# ER-diagram
+
+![ER-diagram](img/database.png)
 
 ---
 
