@@ -41,7 +41,7 @@ public class LibraryMenu {
         System.out.println("5. Återlämna bok");
         System.out.println("6. Visa aktiva lån");
         System.out.println("7. Lägg till författare");
-        System.out.println("8. Ny kund");
+        System.out.println("8. Kundhantering");
         System.out.println("9. Ta bort en författare");
         System.out.println("0. Avsluta\n");
     }

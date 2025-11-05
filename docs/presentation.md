@@ -3,9 +3,10 @@ marp: true
 ---
 
 # Bibliotekssystem
-**Grupp 1: ** Petra Andreasson, Cherry Gallevo, Per Nordenbrink och Osman Sheikh  
-**Datum: ** 2025-11-05  
-**Teknik: ** JDBC + MySQL
+
+**Grupp 1:** Petra Andreasson, Cherry Gallevo, Per Nordenbrink och Osman Sheikh  
+**Datum:** 2025-11-05  
+**Teknik:** JDBC + MySQL
 
 ---
 
