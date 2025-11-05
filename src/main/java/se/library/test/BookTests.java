@@ -1,3 +1,5 @@
+package se.library.test;
+
 import se.library.dao.BookDAO;
 import se.library.impl.BookDAOImpl;
 import se.library.menu.BookMenuChoices;
@@ -7,7 +9,7 @@ import se.library.util.DbConnection;
 import java.sql.SQLException;
 import java.util.List;
 
-public class Test {
+public class BookTests {
 
     private static final String URL = "jdbc:mysql://localhost:3306/library?serverTimezone=UTC";
     private static final String USER = "dbuser";

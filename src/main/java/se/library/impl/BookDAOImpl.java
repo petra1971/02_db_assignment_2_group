@@ -1,5 +1,6 @@
 package se.library.impl;
 
+import se.library.model.Author;
 import se.library.model.Book;
 import se.library.dao.BookDAO;
 import java.sql.*;
@@ -91,12 +92,11 @@ public class BookDAOImpl implements BookDAO {
 
             pstmt.setString(1, title);
 
+            //Söker efter alla böcker med titeln
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     System.out.printf("%-6s %-13s %-30s %-20s %10s%n", "ID", "Titel", "Författare", "ISBN", "Publiceringsår");
                     System.out.println("═".repeat(87));
-
-                    int bookCounter = 0;
 
                     while (rs.next()) {
                         int id = rs.getInt("id");
@@ -107,12 +107,7 @@ public class BookDAOImpl implements BookDAO {
 
                         System.out.printf("%-6s %-20s %-30s %-14s %10s%n",
                                 id, bookTitle, author, isbn, published);
-
-                        bookCounter++;
                     }
-                    System.out.println("═".repeat(87));
-                    System.out.println("✅ Antal böcker hittade: " + bookCounter + "\n");
-
                 } else {
                     System.out.println("❌ Det finns ingen bok med titeln \"" + title + "\"");
                     System.out.print("");
