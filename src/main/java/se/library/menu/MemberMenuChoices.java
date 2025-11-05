@@ -128,5 +128,37 @@ public class MemberMenuChoices {
     }
 
 
+    public void runMemberMenu() {
+        boolean running = true;
+
+        while (running) {
+            System.out.println("""
+            ==== Medlemsmeny ====
+            1. Skapa ny medlem
+            2. Lista alla medlemmar
+            3. Hitta medlem via ID
+            4. Uppdatera medlem
+            5. Ta bort medlem
+            0. Tillbaka till huvudmenyn
+            ======================
+            """);
+
+            System.out.print("Välj ett alternativ: ");
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // rensar buffert
+
+            switch (choice) {
+                case 1 -> CreateMember();
+                case 2 -> listAllMembers();
+                case 3 -> findMemberById();
+                case 4 -> updateMember();
+                case 5 -> deleteMember();
+                case 0 -> running = false;
+                default -> System.out.println("Ogiltigt val, försök igen.");
+            }
+        }
+    }
+
+
 
 }

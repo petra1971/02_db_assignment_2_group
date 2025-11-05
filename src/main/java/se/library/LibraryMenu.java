@@ -3,6 +3,7 @@ package se.library;
 import se.library.menu.AuthorMenuChoices;
 import se.library.menu.InputReader;
 import se.library.menu.LoanMenuChoices;
+import se.library.menu.MemberMenuChoices;
 
 import java.util.Random;
 
@@ -75,7 +76,8 @@ public class LibraryMenu {
                 authorChoice.createAuthor();
                 break;
             case 8:
-                // kod för att lägga upp en ny kund
+                MemberMenuChoices memberMenu = new MemberMenuChoices();
+                memberMenu.runMemberMenu();
                 break;
             case 9:   // tar bort en författare
                 AuthorMenuChoices authorMenuChoices = new AuthorMenuChoices();
