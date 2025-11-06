@@ -91,10 +91,9 @@ public class BookDAOImpl implements BookDAO {
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, title);
-
             //Söker efter alla böcker med titeln
             try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()) {
+//                if (rs.next()) {       //TO DO: Fixa så fel fås om boken inte hittas
                     System.out.printf("%-6s %-13s %-30s %-20s %10s%n", "ID", "Titel", "Författare", "ISBN", "Publiceringsår");
                     System.out.println("═".repeat(87));
 
@@ -108,10 +107,10 @@ public class BookDAOImpl implements BookDAO {
                         System.out.printf("%-6s %-20s %-30s %-14s %10s%n",
                                 id, bookTitle, author, isbn, published);
                     }
-                } else {
-                    System.out.println("❌ Det finns ingen bok med titeln \"" + title + "\"");
-                    System.out.print("");
-                }
+//                } else {
+//                    System.out.println("❌ Det finns ingen bok med titeln \"" + title + "\"");
+//                    System.out.print("");
+//                }
             }
         } catch (SQLException e) {
             System.err.println("❌ Fel vid sökning efter bok på titel : " + e.getMessage());
