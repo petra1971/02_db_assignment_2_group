@@ -7,7 +7,7 @@
 **Gruppstorlek:** 3-5 personer
 **Betyg:** IG/G/VG
 
----
+----
 
 ## Syfte
 
